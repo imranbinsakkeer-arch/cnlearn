@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTU CST 303 Computer Networks - Study Portal</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --highlight: #fef08a;
+            
+            /* 3-Mark Colors */
+            --mark3-bg: #dcfce7;
+            --mark3-text: #166534;
+            --mark3-border: #22c55e;
+            
+            /* High-Mark Colors */
+            --markH-bg: #e0f2fe;
+            --markH-text: #0369a1;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .view-btn {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            background-color: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .view-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        .view-btn:hover:not(.active) {
+            background-color: #eef2ff;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .tab-btn:hover { background-color: #f1f5f9; }
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .syllabus-box {
+            background-color: #eef2ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 30px;
+            display: none;
+        }
+        .syllabus-box.active { display: block; }
+        .syllabus-title { font-weight: bold; color: var(--primary); font-size: 1.1em; margin-bottom: 5px; }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .toggles-wrapper {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .group-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        
+        .stats {
+            font-weight: bold;
+            color: var(--primary);
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        
+        .topic-group { margin-bottom: 30px; display: none; }
+        .topic-group.active { display: block; }
+        .topic-title {
+            font-size: 1.4em;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .question-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* 3-Mark Question Specific Styling */
+        .question-card.mark-3-card {
+            border-left: 4px solid var(--mark3-border);
+            background-color: #f8faf9;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-color: #a5b4fc;
+        }
+        .question-card.highlighted {
+            background-color: #fef9c3;
+            border-color: #fde047;
+            border-left-color: #fde047;
+        }
+        
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .q-num {
+            font-weight: bold;
+            color: var(--primary);
+            min-width: 30px;
+            font-size: 1.1em;
+            margin-top: 2px;
+        }
+        .q-text {
+            font-size: 1.1em;
+            color: var(--text-main);
+            margin: 0;
+            flex: 1;
+        }
+        .q-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .marks {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+        /* Dynamic Mark Colors */
+        .marks.high-mark {
+            background-color: var(--markH-bg);
+            color: var(--markH-text);
+        }
+        .marks.mark-3 {
+            background-color: var(--mark3-bg);
+            color: var(--mark3-text);
+        }
+        
+        .freq {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .q-footer {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-left: 45px; /* Aligns with text after Q number */
+        }
+        .year-tag {
+            background-color: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+        .year-tag.single {
+            background-color: #eef2ff;
+            color: #4338ca;
+            border-color: #c7d2fe;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Computer Networks (CST 303) - Study Portal</h1>
+    
+    <div class="view-toggle">
+        <a href="#" class="view-btn active" id="btn-questions">Questions</a>
+        <a href="answer_module1.html" class="view-btn" id="btn-answers">Answers</a>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" id="tabs-container"></div>
+
+    <!-- Syllabus Boxes -->
+    <div id="syllabus-container"></div>
+
+    <div class="controls">
+        <div class="toggles-wrapper">
+            <div class="group-toggle">
+                <span>Group by Topic</span>
+                <label class="switch">
+                    <input type="checkbox" id="group-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="group-toggle">
+                <span>Merge Duplicates</span>
+                <label class="switch">
+                    <input type="checkbox" id="merge-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        <div class="stats" id="q-stats">Showing 0 questions</div>
+    </div>
+
+    <div id="questions-container"></div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+    let currentModule = 1;
+    let isGrouped = true;
+    let isMerged = true;
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    if(urlParams.has('mod')) {
+        currentModule = parseInt(urlParams.get('mod'));
+    }
+
+    const tabsContainer = document.getElementById('tabs-container');
+    const syllabusContainer = document.getElementById('syllabus-container');
+    const questionsContainer = document.getElementById('questions-container');
+    const statsEl = document.getElementById('q-stats');
+    const groupToggleEl = document.getElementById('group-toggle');
+    const mergeToggleEl = document.getElementById('merge-toggle');
+    const answersBtn = document.getElementById('btn-answers');
+
+    function init() {
+        renderTabs();
+        renderSyllabus();
+        renderQuestions();
+        updateAnswersLink();
+        
+        groupToggleEl.addEventListener('change', (e) => {
+            isGrouped = e.target.checked;
+            renderQuestions();
+        });
+
+        mergeToggleEl.addEventListener('change', (e) => {
+            isMerged = e.target.checked;
+            renderQuestions();
+        });
+    }
+
+    function renderTabs() {
+        tabsContainer.innerHTML = '';
+        Object.keys(cnData).forEach(modKey => {
+            const modNum = parseInt(modKey.replace('module', ''));
+            const btn = document.createElement('button');
+            btn.className = `tab-btn ${currentModule === modNum ? 'active' : ''}`;
+            btn.innerText = `Module ${modNum}`;
+            btn.onclick = () => {
+                currentModule = modNum;
+                renderTabs();
+                renderSyllabus();
+                renderQuestions();
+                updateAnswersLink();
+            };
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    function renderSyllabus() {
+        syllabusContainer.innerHTML = '';
+        const modData = cnData[`module${currentModule}`];
+        if(!modData) return;
+        
+        const div = document.createElement('div');
+        div.className = 'syllabus-box active';
+        div.innerHTML = `
+            <div class="syllabus-title">Module ${currentModule} Breakdown</div>
+            <div>${modData.syllabus}</div>
+        `;
+        syllabusContainer.appendChild(div);
+    }
+    
+    function updateAnswersLink() {
+        answersBtn.href = `answer_module${currentModule}.html`;
+    }
+
+    function createQuestionCard(q, singleYear = null, displayNum = null) {
+        const div = document.createElement('div');
+        div.className = 'question-card';
+        
+        // 3-Mark Question specific class
+        const is3Mark = q.marks === 3 || q.marks === "3";
+        if (is3Mark) {
+            div.classList.add('mark-3-card');
+        }
+        
+        div.onclick = function() { this.classList.toggle('highlighted'); };
+        
+        let freqHtml = '';
+        let yearsHtml = '';
+
+        if (singleYear) {
+            yearsHtml = `<span class="year-tag single">${singleYear}</span>`;
+        } else {
+            freqHtml = q.frequency > 1 ? `<span class="freq">Repeated x${q.frequency}</span>` : '';
+            yearsHtml = q.years.map(y => `<span class="year-tag">${y}</span>`).join('');
+        }
+        
+        let safeText = q.text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const markClass = is3Mark ? 'mark-3' : 'high-mark';
+        const numText = displayNum ? `Q${displayNum}.` : `Q${q.q_id}.`;
+        
+        div.innerHTML = `
+            <div class="q-header">
+                <div class="q-num">${numText}</div>
+                <p class="q-text">${safeText}</p>
+                <div class="q-meta">
+                    ${freqHtml}
+                    <span class="marks ${markClass}">${q.marks} Marks</span>
+                </div>
+            </div>
+            <div class="q-footer">
+                ${yearsHtml}
+            </div>
+        `;
+        return div;
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        const modData = cnData[`module${currentModule}`];
+        if(!modData) return;
+
+        let totalCards = 0;
+        let runningNum = 1;
+
+        if (isGrouped) {
+            modData.topics.forEach(topic => {
+                if (topic.questions.length === 0) return;
+                
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'topic-group active';
+                
+                const title = document.createElement('div');
+                title.className = 'topic-title';
+                title.innerText = topic.name;
+                groupDiv.appendChild(title);
+                
+                topic.questions.forEach(q => {
+                    if (isMerged) {
+                        groupDiv.appendChild(createQuestionCard(q, null, runningNum++));
+                        totalCards++;
+                    } else {
+                        q.years.forEach(y => {
+                            groupDiv.appendChild(createQuestionCard(q, y, runningNum++));
+                            totalCards++;
+                        });
+                    }
+                });
+                
+                questionsContainer.appendChild(groupDiv);
+            });
+        } else {
+            let allQ = [];
+            modData.topics.forEach(topic => {
+                topic.questions.forEach(q => {
+                    if (isMerged) {
+                        allQ.push(q);
+                    } else {
+                        q.years.forEach(y => {
+                            allQ.push({ ...q, singleYear: y });
+                        });
+                    }
+                });
+            });
+            
+            // Sort by ID to keep logical flow, or marks if preferred. Sorting by ID here for sequential flow.
+            allQ.sort((a, b) => parseInt(a.q_id) - parseInt(b.q_id));
+            
+            const groupDiv = document.createElement('div');
+            groupDiv.className = 'topic-group active';
+            allQ.forEach(q => {
+                groupDiv.appendChild(createQuestionCard(q, q.singleYear || null, runningNum++));
+                totalCards++;
+            });
+            questionsContainer.appendChild(groupDiv);
+        }
+        
+        statsEl.innerText = `Showing ${totalCards} question cards`;
+    }
+
+    init();
+</script>
+</body>
+</html>

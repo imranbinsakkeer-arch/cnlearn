@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CST 303 CN - Module 4 Answers</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent-green: #166534;
+            --accent-green-bg: #dcfce7;
+            --accent-green-border: #22c55e;
+            --accent-blue: #0369a1;
+            --accent-blue-bg: #e0f2fe;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        .back-btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background-color: var(--primary-hover);
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        /* Collapsible Details Panel Styling */
+        details {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        details[open] {
+            border-color: #a5b4fc;
+        }
+        summary {
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--card-bg);
+        }
+        summary:hover {
+            background-color: #f8fafc;
+        }
+        details.mark-3-panel {
+            border-left: 4px solid var(--accent-green-border);
+        }
+        details.mark-high-panel {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .panel-content {
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            background-color: var(--card-bg);
+            font-size: 1.05em;
+            color: #334155;
+        }
+        
+        .q-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .q-badge.part-a {
+            background-color: var(--accent-green-bg);
+            color: var(--accent-green);
+        }
+        .q-badge.part-b {
+            background-color: var(--accent-blue-bg);
+            color: var(--accent-blue);
+        }
+        .meta-info {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .meta-year {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .strong-term {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .math-expr {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #1e1b4b;
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .math-block {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.15em;
+        }
+
+        /* Image Placement Area Styling */
+        .diagram-container {
+            margin: 20px 0 25px 0;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+        .diagram-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* Inner Question Set Box Styling */
+        .inner-q-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+        .inner-q-title {
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        /* Comparison Data Table CSS */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        .comparison-table th, .comparison-table td {
+            border: 1px solid var(--border);
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .comparison-table th {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .comparison-table th.osi-header {
+            border-top: 4px solid var(--primary);
+        }
+        .comparison-table th.tcp-header {
+            border-top: 4px solid #f97316;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-nav">
+        <h1>Computer Networks Study Guide</h1>
+        <a href="index.html?mod=4" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q127 / Q129</span>
+            <span>What is the use of ARP and RARP? Explain their operations and characteristics.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 7 / 8 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">June 2024</span>, <span class="meta-year">Dec 2021</span>, <span class="meta-year">Dec 2022</span>, <span class="meta-year">Nov 2025</span></span>
+            </div>
+            <div class="ans-content">
+                <h3 style="color: var(--primary); margin-top: 0; margin-bottom: 10px;">Address Resolution Protocol (ARP)</h3>
+                <p><span class="strong-term">1. Use / Purpose of ARP</span><br>
+                ARP is used to dynamically map a known Logical Address (IP address) to a corresponding Physical Address (MAC address) within a local network. A machine needs this because layer-2 data frames can only be physically delivered across a local wire using hardware MAC addresses.</p>
+                
+                <p><span class="strong-term">2. Detailed Operation (Working)</span><br>
+                The operation of ARP is a two-step communication process:</p>
+                <ul>
+                    <li><span class="strong-term">Step 1: ARP Request (Broadcast):</span> When Host A wants to send data to Host B but lacks its hardware address, Host A creates an ARP Request packet containing Host B's IP address. Host A broadcasts this packet to the entire local network (FF:FF:FF:FF:FF:FF). Every machine processes it, but they ignore it if it isn't addressed to them.</li>
+                    <li><span class="strong-term">Step 2: ARP Reply (Unicast):</span> Host B recognizes its own IP address in the request packet. It creates an ARP Reply packet containing its physical MAC address and sends it directly back back to Host A as a targeted, unicast message. Host A saves this mapping in its local "ARP Cache" to speed up future communications.</li>
+                </ul>
+
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;">
+
+                <h3 style="color: var(--primary); margin-bottom: 10px;">Reverse Address Resolution Protocol (RARP)</h3>
+                <p><span class="strong-term">1. Function / Purpose of RARP</span><br>
+                RARP does the exact opposite of ARP. It allows a physical host to discover its own assigned Logical Address (IP address) when it only knows its hardcoded Physical Address (MAC address).</p>
+                
+                <p><span class="strong-term">2. Detailed Operation (Working)</span><br>
+                <span class="strong-term">The Problem:</span> Diskless workstations (thin clients) have no hard drive to store local network configuration files, so they only know their native MAC address when booting up.</p>
+                <ul>
+                    <li><span class="strong-term">Step 1: RARP Request (Broadcast):</span> During bootup, the diskless machine broadcasts a RARP Request packet to the local network saying: "My MAC address is XX:XX:XX. Can a server please assign me an IP address?"</li>
+                    <li><span class="strong-term">Step 2: RARP Reply (Unicast):</span> A dedicated RARP Server on the same local network intercepts the broadcast, looks up the machine's MAC address in a pre-configured static allocation table, and sends back a unicast RARP Reply packet containing the assigned IP address.</li>
+                </ul>
+
+                <p style="background-color: #faf5ff; border-left: 4px solid #a855f7; padding: 15px; border-radius: 0 6px 6px 0; margin-top: 20px;">
+                    <span class="strong-term" style="color: #7e22ce;">How to Learn & Memorize This for the Exam:</span><br>
+                    <strong>The One-Sentence Rule to Keep Them Straight</strong><br>
+                    Never confuse which one is which. Memorize this simple inputs-versus-outputs rule:<br>
+                    • <span class="strong-term">ARP:</span> Inputs an IP → Outputs a MAC. (Translates Logical to Physical)<br>
+                    • <span class="strong-term">RARP:</span> Inputs a MAC → Outputs an IP. (Translates Physical to Logical)
+                </p>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q131 / Q132</span>
+            <span>Explain the working of DHCP and its structural differences compared with BOOTP.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 6 / 8 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">May 2025</span>, <span class="meta-year">Nov 2024</span>, <span class="meta-year">Nov 2025</span></span>
+            </div>
+            <div class="ans-content">
+                <p><span class="strong-term">What is DHCP?</span><br>
+                Dynamic Host Configuration Protocol (DHCP) is an application-layer network management protocol used to automatically assign IP addresses and other vital network configuration parameters—such as subnet masks, default gateways, and DNS server IPs—to devices joining a network.</p>
+                <p>Operating on a client-server architecture, DHCP utilizes UDP port 67 for the server and UDP port 68 for the client. It eliminates the need for manual network configuration by administrators, preventing human errors like duplicate IP address assignments (IP conflicts).</p>
+                
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">How DHCP Works: The DORA Process</p>
+                <p>When a device (client) connects to a network, it undergoes a four-step message exchange with a DHCP server to lease an IP address. This sequence is universally known by the acronym DORA:</p>
+                
+                <ol style="padding-left: 20px;">
+                    <li style="margin-bottom: 15px;">
+                        <span class="strong-term">1. Discovery (DHCPDISCOVER)</span><br>
+                        <span class="strong-term">Direction:</span> Client → Server (Broadcast)<br>
+                        <span class="strong-term">Description:</span> Because a newly connected client does not have an IP address, it cannot communicate with a specific machine. It sends out a broadcast message across the local network to find any active DHCP servers.<br>
+                        <span class="strong-term">Addressing:</span> Source IP: 0.0.0.0 | Destination IP: 255.255.255.255 (Limited Broadcast)
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <span class="strong-term">2. Offer (DHCPOFFER)</span><br>
+                        <span class="strong-term">Direction:</span> Server → Client (Unicast or Broadcast, depending on the system)<br>
+                        <span class="strong-term">Description:</span> Any DHCP server that receives the discovery message checks its available IP address pool. It reserves an unassigned IP address and sends an offer packet to the client.<br>
+                        <span class="strong-term">Contents:</span> The offered IP address, the client's hardware MAC address, the network subnet mask, the lease duration, and the IP address of the offering DHCP server.
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <span class="strong-term">3. Request (DHCPREQUEST)</span><br>
+                        <span class="strong-term">Direction:</span> Client → Server (Broadcast)<br>
+                        <span class="strong-term">Description:</span> The client typically accepts the first offer it receives. It sends a broadcast message back to formalize the request for that specific configuration.<br>
+                        <span class="strong-term">Why Broadcast?</span> Since there might be multiple DHCP servers on a network making multiple offers, broadcasting this message implicitly notifies the other servers that their offers were declined, allowing them to release their reserved IPs back into their pools.
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <span class="strong-term">4. Acknowledgment (DHCPACK)</span><br>
+                        <span class="strong-term">Direction:</span> Server → Client (Unicast or Broadcast)<br>
+                        <span class="strong-term">Description:</span> The chosen DHCP server receives the request, finalizes the allocation in its database, and sends a final acknowledgment packet back to the client.<br>
+                        <span class="strong-term">Result:</span> Upon receiving the DHCPACK, the client configures its network interface with the leased IP parameters, establishing full network connectivity.
+                    </li>
+                </ol>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">Comparison: DHCP vs. Bootstrap Protocol (BOOTP)</p>
+                <p>DHCP was developed directly as an evolutionary upgrade to the older Bootstrap Protocol (BOOTP) to better support modern, scaling networks. While DHCP actually uses the same base message format layout as BOOTP for backward compatibility, their operations differ significantly:</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Feature / Metric</th>
+                            <th class="osi-header" style="width: 40%;">Bootstrap Protocol (BOOTP)</th>
+                            <th class="tcp-header" style="width: 40%;">Dynamic Host Configuration Protocol (DHCP)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="strong-term">IP Allocation Method</td>
+                            <td><span class="strong-term">Static Mapping:</span> Manually maps a device’s MAC address to a single, fixed IP in a server configuration table.</td>
+                            <td><span class="strong-term">Dynamic Leasing:</span> Automatically leases IP addresses out of a shared pool for a temporary window of time.</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Mobility Support</td>
+                            <td><span class="strong-term">Poor:</span> Designed for stationary, diskless workstations. A device cannot easily move between different subnets without manual changes.</td>
+                            <td><span class="strong-term">Excellent:</span> Designed specifically to accommodate mobile devices (laptops, phones) that constantly join and leave networks.</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">IP Address Reusability</td>
+                            <td><span class="strong-term">No:</span> Once an IP is bound to a specific MAC address, that IP remains unavailable to other devices even if the host disconnects.</td>
+                            <td><span class="strong-term">Yes:</span> When a client disconnects or its lease expires, the IP address goes back into the central pool to be recycled.</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Configuration Scope</td>
+                            <td><span class="strong-term">Limited.</span> Provides only basic boot configurations: an IP address, Subnet Mask, Default Gateway, and TFTP server path.</td>
+                            <td><span class="strong-term">Rich.</span> Can provide over 200 distinct network parameters, including DNS servers, NTP time servers, and custom vendor extensions.</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Client Overhead</td>
+                            <td>Requires a complete hardware reboot of the client machine if its network configuration needs to be refreshed.</td>
+                            <td>Updates, extends, or alters IP address allocations silently in the background while the system is actively running.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q133</span>
+            <span>Write down the purpose of using ICMP. Detail its error message codes and key features of ICMPv6.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 8 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">May 2025</span>, <span class="meta-year">Nov 2024</span></span>
+            </div>
+            <div class="ans-content">
+                <p>IP is an inherently unreliable, "best-effort" delivery protocol. <span class="strong-term">ICMP (Internet Control Message Protocol)</span> acts as the error-reporting and feedback mechanism for the network layer, allowing routers or hosts to report transmission failures back to the original source.</p>
+                
+                <p style="font-size: 1.1em; font-weight: bold; color: var(--primary); margin-top: 20px;">ICMP Message Types</p>
+                <p>ICMP messages are encapsulated in IP datagrams and split into two categories:</p>
+                <ul>
+                    <li><span class="strong-term">1. Error-Reporting Messages</span>
+                        <ul>
+                            <li><span class="strong-term">Destination Unreachable (Type 3):</span> Sent when a packet cannot be delivered.</li>
+                            <li><span class="strong-term">Time Exceeded (Type 11):</span> Sent when a packet's Time-To-Live (TTL) drops to 0 (prevents routing loops).</li>
+                            <li><span class="strong-term">Parameter Problem (Type 12):</span> Sent if a router finds a corrupted header field.</li>
+                            <li><span class="strong-term">Redirect (Type 5):</span> Advises a host to use a more optimal local gateway router.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">2. Query / Informational Messages</span>
+                        <ul>
+                            <li><span class="strong-term">Echo Request (Type 8) / Echo Reply (Type 0):</span> Used to verify node-to-node connectivity (the foundation of the ping command).</li>
+                            <li><span class="strong-term">Timestamp Request (Type 13) / Reply (Type 14):</span> Measures round-trip delay and synchronizes clocks.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p style="font-size: 1.1em; font-weight: bold; color: var(--primary); margin-top: 20px;">Situations Generating "Destination Unreachable"</p>
+                <p>A Type 3 (Destination Unreachable) message uses specific Codes to pinpoint the exact failure:</p>
+                <ul>
+                    <li><span class="strong-term">Network Unreachable (Code 0):</span> An intermediate router has no matching route entry in its table for the destination network.</li>
+                    <li><span class="strong-term">Host Unreachable (Code 1):</span> The local router knows the target subnet, but the destination hardware device fails to respond to local delivery attempts (ARP).</li>
+                    <li><span class="strong-term">Protocol Unreachable (Code 2):</span> The packet reaches the destination host, but the requested transport protocol is inactive or unsupported by the OS.</li>
+                    <li><span class="strong-term">Port Unreachable (Code 3):</span> The packet reaches the destination host, but the target application's port is closed or not listening.</li>
+                    <li><span class="strong-term">Fragmentation Needed & DF Bit Set (Code 4):</span> A router must downsize a packet to fit a link's smaller MTU, but the Don't Fragment (DF) bit is set to 1, forcing the router to drop it.</li>
+                </ul>
+
+                <p style="font-size: 1.1em; font-weight: bold; color: var(--primary); margin-top: 20px;">Key Features of ICMPv6</p>
+                <p>ICMPv6 is completely re-architected for IPv6, absorbing tasks that previously required separate protocols:</p>
+                <ul>
+                    <li><span class="strong-term">Replaces ARP (Neighbor Discovery):</span> Uses Neighbor Solicitation/Advertisement messages to map IPv6 addresses to MAC addresses directly at the network layer.</li>
+                    <li><span class="strong-term">SLAAC (Stateless Address Autoconfiguration):</span> Allows devices to automatically generate their own valid IPv6 addresses without a DHCP server using Router Queries.</li>
+                    <li><span class="strong-term">Streamlined Header Architecture:</span> Uses a highly optimized header format that chains seamlessly into IPv6 packets, speeding up router processing.</li>
+                    <li><span class="strong-term">Built-in Multicast Management:</span> Integrates Multicast Listener Discovery (MLD) to manage local multicast group memberships.</li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q135 / Q136 / Q137 / Q138</span>
+            <span>What is OSPF? Explain its core algorithmic concept, hierarchical architecture, and packet types.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span>export <strong>Weightage:</strong> 7 / 8 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">June 2024</span>, <span class="meta-year">Dec 2022</span>, <span class="meta-year">Nov 2025</span>, <span class="meta-year">Nov 2024</span></span>
+            </div>
+            <div class="ans-content">
+                <p><span class="strong-term">What is OSPF?</span><br>
+                OSPF (Open Shortest Path First) is a widely used Interior Gateway Protocol (IGP). It is a Link-State routing protocol designed to find the absolute fastest path for data packets moving inside a single Autonomous System (AS) (like a large corporate network or university campus). It operates directly on top of the IP layer using IP protocol number 89.</p>
+                
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">1. Core Concept: How the OSPF Algorithm Works</p>
+                <p>Unlike old Distance Vector protocols (like RIP) that route by blind "rumor" based on how many routers away a destination is, OSPF gives every router a complete, identical map of the entire network.</p>
+                <p>The OSPF algorithm relies on three main architectural steps:</p>
+                <ul>
+                    <li><span class="strong-term">Step A: Discover Neighbors:</span> Routers send small Hello Packets out of their interfaces. If another OSPF router answers, they become neighbors and establish an adjacency.</li>
+                    <li><span class="strong-term">Step B: Flood Link-State Advertisements (LSAs):</span> Each router broadcasts an status report called an LSA describing its own directly connected links, their operational status, and their speed ("cost"). These LSAs are flooded to every router in the network.</li>
+                    <li><span class="strong-term">Step C: Build the Map and Run Dijkstra:</span> Every router collects these LSAs into a shared master database called the Link State Database (LSDB). Because every router receives the exact same LSAs, they all possess an identical 100% accurate map of the network. Each router then locally runs Dijkstra’s Shortest Path First (SPF) algorithm to compute a loop-free tree of the best routes, using Cost (inversely proportional to link bandwidth) as its metric.</li>
+                </ul>
+                <div class="math-block">
+                    <span class="math-expr">Cost = 10⁸ / Bandwidth in bps</span>
+                </div>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">2. How OSPF Performs Routing in Large Networks (OSPF Areas)</p>
+                <p>In a massive network with hundreds of routers, running Dijkstra's algorithm every time a single link flaps consumes massive amounts of CPU and memory. It also floods the network with an overwhelming number of LSAs.</p>
+                <p>To scale seamlessly, OSPF uses a Hierarchical Area Structure:</p>
+                <ul>
+                    <li><span class="strong-term">Area 0 (The Backbone Area):</span> The mandatory heart of an OSPF network. All other structural areas must physically or logically connect directly to Area 0. It is responsible for moving traffic quickly between different regions.</li>
+                    <li><span class="strong-term">Standard Areas (Area 1, Area 2, etc.):</span> The network is broken into smaller groups called areas. The detailed internal link maps (LSAs) are confined strictly within that area. Routers inside Area 1 do not know the exact layout of Area 2.</li>
+                    <li><span class="strong-term">Area Border Routers (ABRs):</span> These are the routers that sit on the boundary between a standard area and the Area 0 Backbone. Instead of passing massive, detailed link maps across boundaries, the ABR summarizes the routes of its area and passes only a single, compact summary entry into the backbone.</li>
+                </ul>
+                <p><span class="strong-term">Why this works for large networks:</span> If a wire unplugs in Area 1, only the routers inside Area 1 re-run Dijkstra’s algorithm to recalculate paths. Area 0 and Area 2 remain completely undisturbed, saving CPU cycles and minimizing network overhead.</p>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">3. The 5 OSPF Packet Types (The Working Messages)</p>
+                <p>To synchronize databases and maintain the network, OSPF uses five distinct packet types:</p>
+                <ul>
+                    <li><span class="strong-term">Hello (Type 1):</span> Sent periodically to discover new neighbor routers, establish relationships, and act as a "Keepalive" to ensure existing neighbors are still online.</li>
+                    <li><span class="strong-term">Database Description / DBD (Type 2):</span> Contains an abbreviated index of the sender’s routing database. Neighbors use this to check if their maps match or if they are missing any information.</li>
+                    <li><span class="strong-term">Link State Request / LSR (Type 3):</span> Sent by a router to explicitly ask a neighbor for missing or updated details about a specific link.</li>
+                    <li><span class="strong-term">Link State Update / LSU (Type 4):</span> The workhorse packet. It carries the actual, detailed Link State Advertisements (LSAs). It is sent in response to an LSR, or instantly when a network change occurs.</li>
+                    <li><span class="strong-term">Link State Acknowledgment / LSAck (Type 5):</span> Confirms that an LSU message was safely received, making OSPF communication highly reliable.</li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q141</span>
+            <span>Describe the features and multi-step operational logic of the Border Gateway Protocol (BGP).</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 9 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">Dec 2023</span>, <span class="meta-year">Nov 2024</span></span>
+            </div>
+            <div class="ans-content">
+                <p><span class="strong-term">What is BGP?</span><br>
+                Border Gateway Protocol (BGP) is the standard Exterior Gateway Protocol (EGP) used to exchange routing and reachability information between completely different Autonomous Systems (AS) across the global internet. It operates at the Application Layer using TCP port 179 to ensure reliable communication between routers.</p>
+                
+                <p style="font-size: 1.1em; font-weight: bold; color: var(--primary); margin-top: 20px;">Key Characteristics of BGP</p>
+                <ul>
+                    <li><span class="strong-term">Path-Vector Routing Protocol:</span> Unlike interior protocols that look at link speeds (OSPF) or hop counts (RIP), BGP tracks the exact path to a destination network. It attaches a list of all Autonomous System numbers (AS-Path) that a packet must pass through.</li>
+                    <li><span class="strong-term">Inter-Autonomous System Routing:</span> It is specifically designed to route data between different organizational networks (like different ISPs, universities, or tech companies) rather than inside them.</li>
+                    <li><span class="strong-term">Policy-Based Routing:</span> BGP allows network administrators to enforce strict rules for traffic. Decisions are not made based on the absolute shortest path, but on commercial agreements, security restrictions, and organizational policies.</li>
+                    <li><span class="strong-term">Loop-Free Architecture:</span> It explicitly prevents routing loops. If a router sees its own AS number listed inside an incoming route's AS-Path, it immediately discards the update.</li>
+                    <li><span class="strong-term">Incremental Updates:</span> After a full routing table is initially exchanged between neighbors, BGP only sends small, incremental updates when a network change or failure occurs. This conserves immense internet bandwidth.</li>
+                </ul>
+
+                <p style="font-size: 1.1em; font-weight: bold; color: var(--primary); margin-top: 25px;">Detailed Working of BGP</p>
+                <p>The operation of BGP runs through four main steps:</p>
+                <ol style="padding-left: 20px;">
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">1. Session Establishment (TCP Handshake)</span><br>
+                        BGP routers (called BGP Peers) do not automatically discover each other. They must be manually configured by an administrator. Once configured, they establish a reliable connection over TCP port 179 and exchange an OPEN message to confirm their partnership.
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">2. Full Table Exchange</span><br>
+                        Directly after the session is established, the peers perform a one-time, complete exchange of their entire routing tables using UPDATE messages. This gives each router a baseline map of all reachable networks across the internet.
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">3. Route Selection (Path-Vector Logic)</span><br>
+                        When a router learns multiple paths to the same network, it analyzes the AS-Path attribute (the list of Autonomous Systems the data must pass through) to pick the best route.
+                        <ul>
+                            <li><span class="strong-term">Shortest Path wins:</span> It selects the route that passes through the fewest number of Autonomous Systems.</li>
+                            <li><span class="strong-term">Loop Prevention:</span> If a router sees its own AS number listed inside an incoming route's AS-Path, it knows the route has looped and immediately discards it.</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">4. Table Maintenance (Incremental Updates)</span><br>
+                        BGP does not continuously resend large routing tables.
+                        <ul>
+                            <li><span class="strong-term">Keepalives:</span> Routers exchange small KEEPALIVE messages (usually every 60 seconds) to prove they are still online.</li>
+                            <li><span class="strong-term">Incremental Updates:</span> If a network link fails or a new path is added, the router sends a small, targeted UPDATE message containing only that specific change, saving massive amounts of internet bandwidth.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q124 / Q125</span>
+            <span>Explain Internet Multicasting and the working principles of the IGMP protocol.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 3 / 6 Marks</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">Dec 2023</span>, <span class="meta-year">Dec 2021</span></span>
+            </div>
+            <div class="ans-content">
+                <p>Internet multicasting enables highly efficient multi-point delivery systems by streaming a single data packet to a specified group of interested hosts simultaneously.</p>
+                
+                <div class="diagram-container">
+                    <img src="images/image7.png" alt="Internet Multicasting Architectural Mapping and IGMP Protocol Messages Blueprint" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q121 / Q122 / Q123</span>
+            <span>Compare the structural features of IPv4 and IPv6 Addressing protocols.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 6 / 7 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">May 2025</span>, <span class="meta-year">Dec 2023</span>, <span class="meta-year">Nov 2024</span></span>
+            </div>
+            <div class="ans-content">
+                <p>The matrix view below recreates the exact technical breakdown and differences between IPv4 and IPv6 network architectures:</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">Feature / Metric</th>
+                            <th class="osi-header" style="width: 38%;">IPv4 Addressing</th>
+                            <th class="tcp-header" style="width: 38%;">IPv6 Addressing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="strong-term">Address Space Size</td>
+                            <td>32 bits (4 bytes) long.</td>
+                            <td><span class="strong-term">128 bits (16 bytes) long.</span></td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Total Address Pool</td>
+                            <td>≈ $4.3 \times 10^9$ addresses (Exhausted).</td>
+                            <td><span class="strong-term">≈ $3.4 \times 10^{38}$ addresses (Virtually infinite).</span></td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Notation Style</td>
+                            <td>Dotted Decimal format (e.g., <code style="background-color: #f1f5f9; padding: 2px 4px; border-radius: 4px;">192.168.50.1</code>).</td>
+                            <td><span class="strong-term">Hexadecimal with Colons (e.g., <code style="background-color: #f1f5f9; padding: 2px 4px; border-radius: 4px;">2001:db8::1</code>).</span></td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Configuration</td>
+                            <td>Manual or dynamic leasing via a DHCPv4 Server.</td>
+                            <td><span class="strong-term">Stateless Address Autoconfiguration (SLAAC) built-in.</span></td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Security (IPsec)</td>
+                            <td>Optional; must be added as an extra layer.</td>
+                            <td><span class="strong-term">Natively integrated and mandated by design.</span></td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">Traffic Distribution</td>
+                            <td>Relies on Unicast, Multicast, and <span class="strong-term">Broadcast</span>.</td>
+                            <td><span class="strong-term">Broadcast is eliminated;</span> replaced by highly efficient Multicast and Anycast.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-a">Q109 - Q112</span>
+            <span>IP Questions Part 1</span>
+        </summary>
+        <div class="panel-content">
+            <div class="inner-q-box">
+                <div class="inner-q-title">Nested Exam Questions Dashboard:</div>
+                <p style="margin: 0; font-size: 0.95em; color: #475569;">
+                    <strong>Q1.</strong> Identify the range of private addresses used in classful addressing. (3 Marks)<br>
+                    <strong>Q2.</strong> List the IP address ranges and subnet masks of class A, class B and class C. (3 Marks)<br>
+                    <strong>Q3.</strong> In the IPv4 addressing format, find out the number of networks allowed under class C address. Justify your answer. (3 Marks)<br>
+                    <strong>Q4.</strong> Find the class of the following IP addresses:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;a. 11110111 11110011 10000111 11011101<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;b. 10101111 11000000 11110000 00011101<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;c. 11011111 10110000 00011111 01011101 (3 Marks)
+                </p>
+            </div>
+
+            <div class="ans-content">
+                <h3 style="color: var(--primary); margin-top: 0; margin-bottom: 10px;">Comprehensive Exam Solutions</h3>
+                
+                <p style="font-size: 1.1em; font-weight: bold; color: #0f172a; margin-top: 20px; margin-bottom: 5px;">1. Public Address Ranges & Subnet Masks (Q2)</p>
+                <p>In classful addressing, an IPv4 address (32 bits) is divided into a Network ID and a Host ID based on the value of its first octet.</p>
+                <ul>
+                    <li><span class="strong-term">Class A:</span> 
+                        <ul>
+                            <li>Decimal Range: <span class="strong-term">1 to 126</span></li>
+                            <li>Default Subnet Mask: <span class="strong-term">255.0.0.0</span> (Prefix: /8)</li>
+                            <li>Layout: 8 bits Network, 24 bits Host.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Class B:</span> 
+                        <ul>
+                            <li>Decimal Range: <span class="strong-term">128 to 191</span></li>
+                            <li>Default Subnet Mask: <span class="strong-term">255.255.0.0</span> (Prefix: /16)</li>
+                            <li>Layout: 16 bits Network, 16 bits Host.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Class C:</span> 
+                        <ul>
+                            <li>Decimal Range: <span class="strong-term">192 to 223</span></li>
+                            <li>Default Subnet Mask: <span class="strong-term">255.255.255.0</span> (Prefix: /24)</li>
+                            <li>Layout: 24 bits Network, 8 bits Host.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><em>Note:</em> <code style="background-color: #f1f5f9; padding: 2px 4px; border-radius: 4px;">0.0.0.0</code> is reserved for default routing, and the <code style="background-color: #f1f5f9; padding: 2px 4px; border-radius: 4px;">127.x.x.x</code> range is strictly reserved for local loopback testing.</p>
+
+                <p style="font-size: 1.1em; font-weight: bold; color: #0f172a; margin-top: 25px; margin-bottom: 5px;">2. Private Address Ranges (Q1)</p>
+                <p>Private IP addresses are blocks explicitly reserved for internal Local Area Networks (LANs). They are non-routable on the public internet, which conserves global IP space.</p>
+                <ul>
+                    <li><span class="strong-term">Class A Private Block:</span> 10.0.0.0 to 10.255.255.255</li>
+                    <li><span class="strong-term">Class B Private Block:</span> 172.16.0.0 to 172.31.255.255</li>
+                    <li><span class="strong-term">Class C Private Block:</span> 192.168.0.0 to 192.168.255.255</li>
+                </ul>
+
+                <p style="font-size: 1.1em; font-weight: bold; color: #0f172a; margin-top: 25px; margin-bottom: 5px;">3. Mathematical Derivation of Class C Networks (Q3)</p>
+                <p><span class="strong-term">Answer:</span><br>The total number of allowed Class C networks is exactly <span class="strong-term">2²¹ = 2,097,152</span>.</p>
+                <p><span class="strong-term">Justification:</span><br>A standard Class C network architecture spends the first three octets (24 bits) to establish the Network ID.</p>
+                <p>By classful standards, a Class C address must always begin with the fixed, unchangeable leading binary bits <span class="strong-term">110</span> so routers can recognize it.</p>
+                <p>Because these 3 bits are permanently locked to define the class, they cannot be changed. This leaves $24 - 3 = 21$ variable bits to create unique network IDs.</p>
+                <p>Therefore, the total number of unique Class C network combinations is:</p>
+                <div class="math-block">
+                    <span class="math-expr">2²¹ = 2,097,152 networks</span>
+                </div>
+
+                <p style="font-size: 1.1em; font-weight: bold; color: #0f172a; margin-top: 25px; margin-bottom: 5px;">4. Binary Address Classification (Q4)</p>
+                <p>To identify the class of a binary IP address, read the leading bits of the first octet from left to right:</p>
+                <ul>
+                    <li>Starts with 0 → Class A</li>
+                    <li>Starts with 10 → Class B</li>
+                    <li>Starts with 110 → Class C</li>
+                    <li>Starts with 1110 → Class D (Multicast)</li>
+                    <li>Starts with 1111 → Class E (Experimental)</li>
+                </ul>
+                <p><span class="strong-term">Solutions:</span></p>
+                <ul>
+                    <li><span class="strong-term">a. Class E:</span> The first octet (<span class="strong-term">1111</span>0111) begins with the leading bits 1111.</li>
+                    <li><span class="strong-term">b. Class B:</span> The first octet (<span class="strong-term">10</span>101111) begins with the leading bits 10.</li>
+                    <li><span class="strong-term">c. Class C:</span> The first octet (<span class="strong-term">110</span>11111) begins with the leading bits 110.</li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q114 - Q117</span>
+            <span>IP Questions Part 2</span>
+        </summary>
+        <div class="panel-content">
+            <div class="inner-q-box">
+                <div class="inner-q-title">Nested Mathematical Subnetting Problems:</div>
+                <p style="margin: 0; font-size: 0.95em; color: #475569;">
+                    <strong>Q6.</strong> A network on the Internet has a subnet mask of 255.255.240.0. What is the maximum number of hosts it can handle? (6 Marks)<br>
+                    <strong>Q7.</strong> An organization is granted with the site address as 201.70.64.0 (class C). The company needs six subnets. Design the subnets. (6 Marks)<br>
+                    <strong>Q8.</strong> A company is granted the site address 181.56.0.0 (class B). The company needs 1000 subnets. Find the number of subnets possible and hosts which can be connected in each subnet. (8 Marks)<br>
+                    <strong>Q9.</strong> A company has been assigned the address block 192.168.50.0/24. It needs to create four subnets with requirements: Subnet A: 100 hosts, Subnet B: 50 hosts, Subnet C: 25 hosts, Subnet D: 10 hosts. Find the subnet ID, subnet mask, and address range for each subnet. (8 Marks)
+                </p>
+            </div>
+
+            <div class="ans-content">
+                <p style="font-size: 1.15em; font-weight: bold; color: #0f172a; margin-bottom: 5px;">Q6 Solution: The Binary Subnet Trick</p>
+                <p>When asked to find host counts from an unconventional mask like 255.255.240.0, convert the non-255 octet into binary to count your host bits (H):<br>
+                240 in binary is <span class="strong-term">11110000</span>.</p>
+                <p>Count the remaining 0 bits in the mask: 4 bits from the third octet + 8 bits from the fourth octet = <span class="strong-term">12 host bits</span>.</p>
+                <p>Apply the universal host formula (always subtract 2 for the Network ID and Broadcast addresses):</p>
+                <div class="math-block">
+                    <span class="math-expr">Usable Hosts = 2ᴴ - 2 = 2¹² - 2 = 4096 - 2 = 4094 computers</span>
+                </div>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: #0f172a; margin-top: 30px; margin-bottom: 5px;">Q7 Solution: Splitting into 6 Equal Subnets</p>
+                <p><span class="strong-term">The Goal:</span> Divide the Class C block 201.70.64.0 into 6 equal subnets.</p>
+                <p><span class="strong-term">1. The Math:</span><br>
+                To get 6 subnets, we need a power of 2 that fits 6 → <span class="strong-term">2³ = 8 subnets</span>. We must borrow 3 bits.<br>
+                New Subnet Mask: /24 + 3 = <span class="strong-term">/27</span> (or 255.255.255.224).<br>
+                Each subnet block size = $2^5 = 32$ addresses.<br>
+                Usable computers per subnet = 32 - 2 = <span class="strong-term">30</span>.</p>
+                
+                <p><span class="strong-term">2. The Layout (Slicing by 32s):</span></p>
+                <ul>
+                    <li><span class="strong-term">Subnet 1:</span> Starts at .0 → Range: 201.70.64.1 to 201.70.64.30</li>
+                    <li><span class="strong-term">Subnet 2:</span> Starts at .32 → Range: 201.70.64.33 to 201.70.64.62</li>
+                    <li><span class="strong-term">Subnet 3:</span> Starts at .64 → Range: 201.70.64.65 to 201.70.64.94</li>
+                    <li><span class="strong-term">Subnet 4:</span> Starts at .96 → Range: 201.70.64.97 to 201.70.64.126</li>
+                    <li><span class="strong-term">Subnet 5:</span> Starts at .128 → Range: 201.70.64.129 to 201.70.64.158</li>
+                    <li><span class="strong-term">Subnet 6:</span> Starts at .160 → Range: 201.70.64.161 to 201.70.64.190</li>
+                </ul>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: #0f172a; margin-top: 30px; margin-bottom: 5px;">Q8 Solution: Creating 1,000 Subnets</p>
+                <p><span class="strong-term">The Goal:</span> Take Class B block 181.56.0.0 and make 1,000 subnets.</p>
+                <p><span class="strong-term">1. The Math:</span><br>
+                To get 1,000 subnets, find the closest power of 2 → <span class="strong-term">2¹⁰ = 1024</span>.<br>
+                Total Possible Subnets: <span class="strong-term">1024</span>.<br>
+                We borrowed 10 bits out of our original 16 host bits, leaving us with 16 - 10 = <span class="strong-term">6 host bits</span>.<br>
+                Hosts per Subnet: 2⁶ - 2 = 64 - 2 = <span class="strong-term">62 computers</span>.</p>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: #0f172a; margin-top: 30px; margin-bottom: 5px;">Q9 Solution: Custom Slices (VLSM)</p>
+                <p><span class="strong-term">The Goal:</span> Split 192.168.50.0/24 dynamically for 100, 50, 25, and 10 hosts.<br>
+                <span class="strong-term">The Golden Rule:</span> Always allocate the largest department first.</p>
+                
+                <ol style="padding-left: 20px;">
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">1. Subnet A (100 hosts)</span><br>
+                        Needs a block of 128 addresses ($2^7$). Mask is /25 (255.255.255.128).<br>
+                        • Subnet ID: 192.168.50.0<br>
+                        • Usable Range: 192.168.50.1 to 192.168.50.126<br>
+                        • Broadcast: 192.168.50.127
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">2. Subnet B (50 hosts)</span><br>
+                        Starts at .128. Needs a block of 64 addresses ($2^6$). Mask is /26 (255.255.255.192).<br>
+                        • Subnet ID: 192.168.50.128<br>
+                        • Usable Range: 192.168.50.129 to 192.168.50.190<br>
+                        • Broadcast: 192.168.50.191
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">3. Subnet C (25 hosts)</span><br>
+                        Starts at .192. Needs a block of 32 addresses ($2^5$). Mask is /27 (255.255.255.224).<br>
+                        • Subnet ID: 192.168.50.192<br>
+                        • Usable Range: 192.168.50.193 to 192.168.50.222<br>
+                        • Broadcast: 192.168.50.223
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="strong-term">4. Subnet D (10 hosts)</span><br>
+                        Starts at .224. Needs a block of 16 addresses ($2^4$). Mask is /28 (255.255.255.240).<br>
+                        • Subnet ID: 192.168.50.224<br>
+                        • Usable Range: 192.168.50.225 to 192.168.50.238<br>
+                        • Broadcast: 192.168.50.239
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </details>
+</div>
+
+</body>
+</html>

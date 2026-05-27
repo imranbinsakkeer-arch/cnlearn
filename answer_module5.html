@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CST 303 CN - Module 5 Answers</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent-green: #166534;
+            --accent-green-bg: #dcfce7;
+            --accent-green-border: #22c55e;
+            --accent-blue: #0369a1;
+            --accent-blue-bg: #e0f2fe;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        .back-btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background-color: var(--primary-hover);
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.8em;
+        }
+        .topic-header {
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        /* Collapsible Details Panel Styling */
+        details {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        details[open] {
+            border-color: #a5b4fc;
+        }
+        summary {
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--card-bg);
+        }
+        summary:hover {
+            background-color: #f8fafc;
+        }
+        details.mark-3-panel {
+            border-left: 4px solid var(--accent-green-border);
+        }
+        details.mark-high-panel {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .panel-content {
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            background-color: var(--card-bg);
+            font-size: 1.05em;
+            color: #334155;
+        }
+        
+        .q-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .q-badge.part-a {
+            background-color: var(--accent-green-bg);
+            color: var(--accent-green);
+        }
+        .q-badge.part-b {
+            background-color: var(--accent-blue-bg);
+            color: var(--accent-blue);
+        }
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .strong-term {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        
+        /* Image Sheet Layout Container */
+        .diagram-container {
+            margin: 20px 0 25px 0;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+        .diagram-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-nav">
+        <h1>Computer Networks Study Guide</h1>
+        <a href="index.html?mod=5" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="topic-header">Topic 1: Transport layer TCP and UDP</div>
+
+    <details class="mark-3-panel">
+        <summary>
+            <span class="q-badge part-a">Q1</span>
+            <span>Describe the core functions and services provided by the Transport Layer.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="ans-content">
+                <ul>
+                    <li>Transport layer is responsible for <span class="strong-term">process-to-process delivery</span> —the delivery of a packet, part of a message, from one process to another.</li>
+                    <li><span class="strong-term">Transport Layer Protocols : TCP , UDP , SCTP</span></li>
+                    <li><span class="strong-term">Functions/services of Transport Layer</span>
+                        <ol>
+                            <li>Process-to-process communication</li>
+                            <li>Port Addressing</li>
+                            <li>Reliable Delivery</li>
+                            <li>Flow Control , Error control</li>
+                            <li>Multiplexing ,Demultiplexing</li>
+                            <li>Encapsulation and Decapsulation</li>
+                            <li>Connectionless vs ConnectionOriented</li>
+                        </ol>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q2</span>
+            <span>Explain the User Datagram Protocol (UDP) segment layout and properties.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="ans-content">
+                <div class="diagram-container">
+                    <img src="images/image8.png" alt="User Datagram Protocol (UDP) Header Layout Blueprint" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q3</span>
+            <span>Detail the Transmission Control Protocol (TCP) header architecture and handshake sequences.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="ans-content">
+                <div class="diagram-container">
+                    <img src="images/image9.png" alt="TCP Core Compilation Reference Sheet 1" class="diagram-img">
+                    <img src="images/image10.png" alt="TCP Core Compilation Reference Sheet 2" class="diagram-img">
+                    <img src="images/image11.png" alt="TCP Core Compilation Reference Sheet 3" class="diagram-img">
+                    <img src="images/image12.png" alt="TCP Core Compilation Reference Sheet 4" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q4</span>
+            <span>Compare the structural properties of the TCP and UDP transport protocols.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="ans-content">
+                <div class="diagram-container">
+                    <img src="images/image13.png" alt="TCP vs UDP Technical Comparison Matrix Diagram" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+</div>
+
+</body>
+</html>

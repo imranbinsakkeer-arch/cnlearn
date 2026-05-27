@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CST 303 CN - Module 1 Answers</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent-green: #166534;
+            --accent-green-bg: #dcfce7;
+            --accent-green-border: #22c55e;
+            --accent-blue: #0369a1;
+            --accent-blue-bg: #e0f2fe;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        .back-btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background-color: var(--primary-hover);
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.8em;
+        }
+        .topic-header {
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary);
+        }
+        .topic-header:first-of-type {
+            margin-top: 0;
+        }
+        
+        /* Collapsible Details Panel Styling */
+        details {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        details[open] {
+            border-color: #a5b4fc;
+        }
+        summary {
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--card-bg);
+        }
+        summary:hover {
+            background-color: #f8fafc;
+        }
+        details.mark-3-panel {
+            border-left: 4px solid var(--accent-green-border);
+        }
+        details.mark-high-panel {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .panel-content {
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            background-color: var(--card-bg);
+            font-size: 1.05em;
+            color: #334155;
+        }
+        
+        .q-badge {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .q-badge.part-a {
+            background-color: var(--accent-green-bg);
+            color: var(--accent-green);
+        }
+        .q-badge.part-b {
+            background-color: var(--accent-blue-bg);
+            color: var(--accent-blue);
+        }
+        .meta-info {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .meta-year {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .strong-term {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        
+        /* Image Placement Area Styling */
+        .diagram-container {
+            margin: 20px 0 25px 0;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+        .diagram-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* Comparison Data Table CSS */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        .comparison-table th, .comparison-table td {
+            border: 1px solid var(--border);
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .comparison-table th {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .comparison-table th.osi-header {
+            border-top: 4px solid var(--primary);
+        }
+        .comparison-table th.tcp-header {
+            border-top: 4px solid #f97316;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-nav">
+        <h1>Computer Networks Study Guide</h1>
+        <a href="index.html?mod=1" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="topic-header">Topic 1: Network Fundamentals & Architecture</div>
+
+    <details class="mark-3-panel">
+        <summary>
+            <span class="q-badge part-a">Q1</span>
+            <span>Describe any three applications of computer networks.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 3 Marks (Part A)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">May 2025</span></span>
+            </div>
+            <div class="ans-content">
+                <span class="strong-term">Business Applications</span>
+                <ul>
+                    <li><span class="strong-term">Resource sharing</span><br>Ex: group of office workers sharing a common printer</li>
+                    <li><span class="strong-term">Information sharing</span></li>
+                </ul>
+                
+                <span class="strong-term">Home applications</span>
+                <ol>
+                    <li><span class="strong-term">Person-to-person communication.</span> (email,instant messaging,group chat,video call)</li>
+                    <li><span class="strong-term">Access to remote information.</span>(browsing,onlinenewspaper,online digital libraries)</li>
+                    <li><span class="strong-term">Interactive entertainment.</span>(online games,live TV)</li>
+                    <li><span class="strong-term">E-commerce</span> (home shopping,online payments)</li>
+                </ol>
+                
+                <span class="strong-term">Mobile users (mobile with internet)</span>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q7 / Q8</span>
+            <span>Explain the OSI Reference Model and the structural functionalities of each layer.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 8 / 10 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">June 2024</span>, <span class="meta-year">Dec 2021</span></span>
+            </div>
+            <div class="ans-content">
+                <p>The Open Systems Interconnect (OSI) model is a theoretical 7-layer framework developed by ISO that standardizes network communications into distinct functional layers.</p>
+
+                <div class="diagram-container">
+                    <img src="images/image1.png" alt="OSI Reference Model Architecture Diagram" class="diagram-img">
+                </div>
+
+                <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 10px;">Functional Layer Breakdown</h3>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">1. Physical Layer</strong><br>
+                        <span class="strong-term">Core Function:</span> Transmission of raw bit streams over a physical communication channel.<br>
+                        <span class="strong-term">Key Tasks:</span> Defines voltage levels, bit rates, and physical connectors. It ensures that a '1' sent is received as a '1'.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Bits (e.g., Hubs, Repeaters, RS-232).
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">2. Data Link Layer (DLL)</strong><br>
+                        <span class="strong-term">Core Function:</span> Transforms a raw transmission facility into a line that appears free of transmission errors.<br>
+                        <span class="strong-term">Key Tasks:</span> Breaks input data into boundaries by attaching special bit patterns, handles physical addressing (MAC), error detection, and flow control.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Frames (e.g., Ethernet, Switches).
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">3. Network Layer</strong><br>
+                        <span class="strong-term">Core Function:</span> Manages routing of data across interconnected, heterogeneous networks.<br>
+                        <span class="strong-term">Key Tasks:</span> Determines the optimal path from source to destination, assigns logical addresses, and implements congestion control to prevent network bottlenecks.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Packets (e.g., IP Address, Routers).
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">4. Transport Layer</strong><br>
+                        <span class="strong-term">Core Function:</span> Provides reliable, end-to-end data delivery from the source machine to the destination machine.<br>
+                        <span class="strong-term">Key Tasks:</span> Accepts data from upper layers, splits it into smaller units, and ensures all pieces arrive correctly. It handles multiplexing to improve throughput or reduce cost.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Segments (e.g., TCP, UDP).
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">5. Session Layer</strong><br>
+                        <span class="strong-term">Core Function:</span> Manages and controls the communication dialogue between applications on different machines.<br>
+                        <span class="strong-term">Key Tasks:</span> Establishes, maintains, and synchronizes sessions. It manages the dialogue control and inserts checkpoints to handle recovery during system interruptions.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Data (e.g., NetBIOS, RPC).
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">6. Presentation Layer</strong><br>
+                        <span class="strong-term">Core Function:</span> Focuses on the syntax and semantics of the information transmitted.<br>
+                        <span class="strong-term">Key Tasks:</span> Translates data from internal computer formats (like ASCII) to network standard representations. It is responsible for data encryption/decryption and compression/decompression.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Data (e.g., SSL/TLS, JPEG, ASCII).
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">7. Application Layer</strong><br>
+                        <span class="strong-term">Core Function:</span> Serves as the user interface by providing network services directly to end-user software programs.<br>
+                        <span class="strong-term">Key Tasks:</span> Contains a variety of protocols commonly needed by users to handle tasks like file transfers, electronic mail, and mapping virtual terminal software.<br>
+                        <span class="strong-term">Data Unit / Example:</span> Data (e.g., HTTP, FTP, SMTP).
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q11</span>
+            <span>Compare the OSI Reference Model and the TCP/IP Reference Model.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 4 / 8 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">June 2024</span>, <span class="meta-year">Nov 2024</span>, <span class="meta-year">Nov 2025</span></span>
+            </div>
+            <div class="ans-content">
+                <p>• The 4 layers of TCP/Model are: host-to-network, internet, transport, and application layer</p>
+                <p>The comparative evaluation below outlines the design differences between the OSI and TCP/IP architectures:</p>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">No.</th>
+                            <th class="osi-header" style="width: 47.5%;">OSI Reference Model</th>
+                            <th class="tcp-header" style="width: 47.5%;">TCP/IP Reference Model</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="strong-term">1</td>
+                            <td>It has 7 layers</td>
+                            <td>Has 4 layers</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">2</td>
+                            <td>Transport layer guarantees delivery of packets</td>
+                            <td>Transport layer does not guarantees delivery of packets</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">3</td>
+                            <td>Separate presentation layer</td>
+                            <td>No presentation layer, characteristics are provided by application layer</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">4</td>
+                            <td>Separate session layer</td>
+                            <td>No session layer, characteristics are provided by transport layer</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">5</td>
+                            <td>Network layer provides both connectionless and connection oriented services</td>
+                            <td>Network layer provides only connection less services</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">6</td>
+                            <td>It defines the services, interfaces and protocols very clearly and makes a clear distinction between them</td>
+                            <td>It does not clearly distinguishes between service interface and protocols</td>
+                        </tr>
+                        <tr>
+                            <td class="strong-term">7</td>
+                            <td>It has a problem of protocol filtering into a model</td>
+                            <td>The model does not fit any protocol stack.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </details>
+
+
+    <div class="topic-header">Topic 2: Network Topologies & Scale</div>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q13 / Q14 / Q15</span>
+            <span>Describe the classification of networks based on geographic scale.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 6 / 8 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">Nov 2024</span>, <span class="meta-year">Dec 2023</span>, <span class="meta-year">Dec 2022</span></span>
+            </div>
+            <div class="ans-content">
+                <p>These terms represent different types of computer networks categorized by their Geographic Scale—meaning the physical size of the area they cover.</p>
+                
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">1. LAN (Local Area Network)</strong><br>
+                        <span class="strong-term">Definition:</span> A network that connects computers and devices within a limited, distinct geographical area.<br>
+                        <span class="strong-term">Scale:</span> Usually confined to a single room, home, office building, or school.<br>
+                        <span class="strong-term">Characteristics:</span> High data transfer rates, low propagation delay, and highly secure because it is privately owned.<br>
+                        <span class="strong-term">Technology used:</span> Typically uses Ethernet cables (Twisted Pair) and switches.
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">2. WLAN (Wireless Local Area Network)</strong><br>
+                        <span class="strong-term">Definition:</span> A LAN that relies on wireless communication technologies rather than physical cables.<br>
+                        <span class="strong-term">Scale:</span> Same as a LAN (home, office, café) but allows devices to move around within the coverage area.<br>
+                        <span class="strong-term">Characteristics:</span> High mobility and easy installation, but more vulnerable to interference and security breaches than a wired LAN.<br>
+                        <span class="strong-term">Technology used:</span> Wi-Fi (IEEE 802.11 standards) via wireless access points and routers.
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">3. CAN (Campus Area Network)</strong><br>
+                        <span class="strong-term">Definition:</span> A network that interconnects multiple localized LANs within a specific corporate or academic geographical zone.<br>
+                        <span class="strong-term">Scale:</span> Larger than a single LAN but smaller than a MAN; typically covers a university campus, military base, or large organizational headquarters.<br>
+                        <span class="strong-term">Characteristics:</span> Combined management by a single entity, allowing high-speed data sharing between different departments or buildings.<br>
+                        <span class="strong-term">Technology used:</span> Fiber-optic backbones connecting individual building switches.
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">4. MAN (Metropolitan Area Network)</strong><br>
+                        <span class="strong-term">Definition:</span> A network designed to cover an entire town or city. It typically connects multiple LANs spanning different parts of a municipality.<br>
+                        <span class="strong-term">Scale:</span> Covers a town or city (ranging from a few kilometers to tens of kilometers).<br>
+                        <span class="strong-term">Characteristics:</span> Often owned by a consortium of users or a single network provider (like a telecom company) that leases the infrastructure.<br>
+                        <span class="strong-term">Technology used:</span> Coaxial cables, fiber optics, or large-scale wireless systems. Common example: Cable television networks or municipal Wi-Fi.
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">5. WAN (Wide Area Network)</strong><br>
+                        <span class="strong-term">Definition:</span> A massive telecommunications network that extends over a large geographical distance, connecting multiple smaller networks like LANs and MANs.<br>
+                        <span class="strong-term">Scale:</span> Spans across cities, states, countries, or even the entire globe.<br>
+                        <span class="strong-term">Characteristics:</span> Lower data transfer speeds and higher propagation delays due to the massive distance. The largest and most well-known example of a WAN is the Internet.<br>
+                        <span class="strong-term">Technology used:</span> Satellites, undersea fiber-optic cables, and telephone lines.
+                    </li>
+                </ul>
+
+                
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q16 / Q17 / Q18</span>
+            <span>Explain the physical configurations and characteristics of Network Topologies.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 8 / 10 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">Dec 2023</span>, <span class="meta-year">Dec 2022</span>, <span class="meta-year">Nov 2024</span></span>
+            </div>
+            <div class="ans-content">
+                <p>• Network Topology is the pattern used to arrange the nodes of network (describe the way computers are connected)</p>
+                <p>• Basic topologies: bus, ring, star, mesh, hybrid</p>
+                
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">1. Bus Topology</strong>
+                        <ul>
+                            <li>Simplest</li>
+                            <li>designed in such a way that all the stations are connected through a single cable(known as a backbone cable)</li>
+                            <li><span class="strong-term">Advantages:</span> low cost cable, moderate data speed, limited failure</li>
+                            <li><span class="strong-term">Disadvantages:</span> reconfiguration is difficult, signal interference, extensive cabling</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">2. Ring Topology</strong>
+                        <ul>
+                            <li>All computers are connected in a closed loop</li>
+                            <li>Each node connects to exactly two other nodes, creating a circular network structure.</li>
+                            <li>One broken device can disable entire network</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">3. Star Topology</strong>
+                        <ul>
+                            <li>All the devices are connected to a single hub</li>
+                            <li>This hub is the central node and all other nodes are connected to the central node</li>
+                            <li>Failure of central hub will make the entire network collapse</li>
+                            <li>Cost of installation is high</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">4. Mesh Topology</strong>
+                        <ul>
+                            <li>Computers are inter-connected with each other</li>
+                            <li>There are multiple paths from one computer to another</li>
+                            <li>Internet is an example of mesh topology</li>
+                            <li>2 types – fully connected and partially connected(certain computers are connected) mesh topology</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: 20px;">
+                        <strong style="color: var(--primary); font-size: 1.1em;">5. Hybrid Topology</strong>
+                        <ul>
+                            <li>Combination of various different topologies</li>
+                            <li>Two or more topologies are combined together</li>
+                            <li><span class="strong-term">Advantages:</span> reliable, flexible, effective</li>
+                            <li><span class="strong-term">Disadvantages:</span> complex design , costly infrastructure</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="diagram-container">
+                    <img src="images/image2.png" alt="LAN, MAN, WAN Comparison Matrix Sheet" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+
+
+    <div class="topic-header">Topic 3: Performance Indicators</div>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q20 / Q25</span>
+            <span>Explain the performance indicators used in network communication channels.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 3 / 10 Marks</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">June 2024</span>, <span class="meta-year">Nov 2025</span>, <span class="meta-year">Dec 2023</span>, <span class="meta-year">Dec 2021</span>, <span class="meta-year">Dec 2022</span></span>
+            </div>
+            <div class="ans-content">
+                <p>Evaluating raw communication channels requires analyzing performance benchmarks like Bandwidth, Throughput, Latency, Queuing bounds, and the overall Bandwidth-Delay Product matrix.</p>
+                
+                <div class="diagram-container">
+                    <img src="images/image4.jpg" alt="Network Performance Indicator Benchmarks Summary Sheet 1" class="diagram-img">
+                    <img src="images/image5.jpg" alt="Network Performance Indicator Benchmarks Summary Sheet 2" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+
+
+    <div class="topic-header">Topic 4: Physical Layer & Media</div>
+
+    <details class="mark-3-panel">
+        <summary>
+            <span class="q-badge part-a">Q27 / Q28 / Q29</span>
+            <span>Explain the distinct functional modes of data communication with examples.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 3 / 6 Marks</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">June 2024</span>, <span class="meta-year">Nov 2025</span>, <span class="meta-year">Dec 2021</span>, <span class="meta-year">May 2025</span></span>
+            </div>
+            <div class="ans-content">
+                <p><span class="strong-term">Simplex</span><br>
+                In simplex mode, the communication is unidirectional, as on a one-way street. Only one of the two devices on a link can transmit; the other can only receive (see Figure 1.2a). Keyboards and traditional monitors are examples of simplex devices. The keyboard can only introduce input; the monitor can only accept output. The simplex mode can use the entire capacity of the channel to send data in one direction.</p>
+                
+                <p><span class="strong-term">Half-Duplex</span><br>
+                In half-duplex mode, each station can both transmit and receive, but not at the same time. When one device is sending, the other can only receive, and vice versa The half-duplex mode is like a one-lane road with traffic allowed in both directions. When cars are traveling in one direction, cars going the other way must wait. In a half-duplex transmission, the entire capacity of a channel is taken over by whichever of the two devices is transmitting at the time. Walkie-talkies and CB (citizens band) radios are both half-duplex systems.<br>
+                The half-duplex mode is used in cases where there is no need for communication in both direction at the same time; the entire capacity of the channel can be utilized for each direction.</p>
+                
+                <p><span class="strong-term">Full-Duplex</span><br>
+                In full-duplex both stations can transmit and receive simultaneously (see Figure 1.2c). The full-duplex mode is like a two way street with traffic flowing in both directions at the same time. In full-duplex mode, signals going in one direction share the capacity of the link: with signals going in the other direction. This sharing can occur in two ways: Either the link must contain two physically separate transmisssion paths one for sending and the other for receiving; or the capacity of the channel is divided between signals traveling in both directions. One common example of full-duplex communication is the telephone network.<br>
+                When two people are communicating by a telephone line, both can talk and listen at the same time. The full-duplex mode is used when communication in both directions is required all the time. The capacity of the channel, however, must be divided between the two directions.</p>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q30 / Q31 / Q32</span>
+            <span>Compare the structural configurations and applications of Guided Transmission Media.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 6 / 7 / 8 Marks</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">May 2025</span>, <span class="meta-year">Dec 2021</span>, <span class="meta-year">Nov 2025</span></span>
+            </div>
+            <div class="ans-content">
+                <div class="diagram-container">
+                    <img src="images/image3.png" alt="Guided vs Unguided Transmission Media Architecture Sheet" class="diagram-img">
+                </div>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 20px; margin-bottom: 10px;">1. Twisted-Pair Cable</p>
+                <p>Consists of two insulated copper conductors twisted together in a helical pattern. One wire carries the signal, while the other acts as a ground reference.</p>
+                <p><span class="strong-term">The Physics of Twisting:</span> If wires run parallel, external noise and crosstalk affect them unequally, creating an imbalance that leads to errors at the receiver. Twisting ensures that both wires are equally exposed to external noise. The receiver can then subtract the signals, easily canceling out the unwanted noise. More twists per unit length result in higher cable quality.</p>
+                <ul>
+                    <li><span class="strong-term">Cable Types</span>
+                        <ul>
+                            <li><span class="strong-term">UTP (Unshielded Twisted-Pair):</span> The most common variety. It is inexpensive, highly flexible, and easy to install, but it is badly affected by noise interference.</li>
+                            <li><span class="strong-term">STP (Shielded Twisted-Pair):</span> Features a metal foil or braided mesh casing enclosing each insulated pair. This shield blocks the penetration of external noise and crosstalk, making it higher quality but bulkier and more expensive.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Connectors</span>
+                        <ul>
+                            <li><span class="strong-term">RJ-45 (Registered Jack-45):</span> An 8-pin modular plug used to terminate standard Ethernet cables connecting computers into a LAN or switch.</li>
+                            <li><span class="strong-term">RJ-11:</span> A smaller 4-pin or 6-pin connector used specifically for traditional telephone voice lines.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Applications</span>
+                        <ul>
+                            <li>Local Area Networks (LANs) such as 10Base-T and 100Base-T Ethernet systems.</li>
+                            <li>Telephone systems providing voice and data lines (like DSL).</li>
+                            <li>Point-to-point and point-to-multipoint communication infrastructure.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">2. Coaxial Cable (Coax)</p>
+                <p>Designed to carry signals of significantly higher frequency ranges than twisted-pair cables.</p>
+                <p><span class="strong-term">Structure:</span> It features a central solid or stranded copper core conductor that carries the data signal. This core is enclosed in an insulating sheath, which is wrapped in an outer conductor made of metal foil or braided mesh. This outer metallic layer serves a dual purpose: it acts as a shield against external noise and serves as the second conductor that completes the electrical circuit. The entire assembly is wrapped in a protective plastic cover.</p>
+                <ul>
+                    <li><span class="strong-term">Cable Types (RG Ratings)</span><br>Coaxial cables are categorized by their Radio Government (RG) ratings:
+                        <ul>
+                            <li><span class="strong-term">RG-59:</span> Thinner cable, commonly used for short-distance analog video and basic cable TV connections.</li>
+                            <li><span class="strong-term">RG-6:</span> Features thicker insulation and superior shielding; used for high-bandwidth digital cable TV and satellite internet lines.</li>
+                            <li><span class="strong-term">RG-58:</span> Historically used as the core medium for older thin-client Ethernet networks (Thinnet).</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Connectors</span>
+                        <ul>
+                            <li><span class="strong-term">BNC Connector (Bayonet Neill–Concelman):</span> A push-and-twist mechanism used to secure coax cables to network interface devices.</li>
+                            <li><span class="strong-term">BNC T-Connector:</span> A 3-way connector used in bus topologies to branch a physical machine off the main network backbone wire.</li>
+                            <li><span class="strong-term">BNC Terminator:</span> Placed at both open, physical ends of a coaxial bus network to absorb signals and prevent destructive signal echo reflections.</li>
+                            <li><span class="strong-term">F-Type Connector:</span> The standard threaded, screw-on metal connector commonly found on home television cable boxes.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Applications</span>
+                        <ul>
+                            <li>Cable TV networks (CATV) and traditional broadband cable internet.</li>
+                            <li>Analog and digital telephone distribution networks.</li>
+                            <li>Traditional thick or thin Ethernet LAN backbones.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">3. Optical Fiber Cable</p>
+                <p>A modern transmission medium that accepts and transports data signals strictly in the form of pulses of light through glass or plastic channels.</p>
+                <p><span class="strong-term">Structure & Physics:</span> It consists of a dense inner glass or plastic Core through which light travels, surrounded by a less dense glass Cladding layer that possesses a lower refractive index. Light is launched into the core using an LED or Laser source. Because of the density difference, the light bounces cleanly along the boundary of the core using the principle of Total Internal Reflection (TIR).</p>
+                <ul>
+                    <li><span class="strong-term">Cable Types</span>
+                        <ul>
+                            <li><span class="strong-term">Single-Mode Fiber (SMF):</span> Features a very narrow core (8-10 µm) that allows only a single pathway of light to travel down the center. This drastically reduces signal distortion over long distances, making it ideal for transoceanic telecommunications and long-haul WAN backbones.</li>
+                            <li><span class="strong-term">Multi-Mode Fiber (MMF):</span> Features a wider core (50-62.5 µm) that allows multiple light paths to bounce through the channel simultaneously. It is less expensive but prone to dispersion over distances, making it best for shorter runs like linking data center server racks or campus buildings.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Connectors</span>
+                        <ul>
+                            <li><span class="strong-term">ST (Straight Tip):</span> A round, twist-lock bayonet-style connector resembling a copper BNC plug.</li>
+                            <li><span class="strong-term">SC (Subscriber Connector):</span> A square, snap-in push-pull connector heavily favored in cable TV and media conversion boxes.</li>
+                            <li><span class="strong-term">LC (Lucent Connector):</span> A highly compact, small-form-factor push-and-latch connector used for high-density modern network switches.</li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Advantages & Disadvantages</span>
+                        <ul>
+                            <li><span class="strong-term">Advantages:</span>
+                                <ul>
+                                    <li><span class="strong-term">Immunity to EMI:</span> Because it transmits light rather than electricity, electromagnetic noise cannot affect it.</li>
+                                    <li><span class="strong-term">Higher Bandwidth & Low Loss:</span> Can carry vastly more data over immense distances with very little signal attenuation (fading).</li>
+                                    <li><span class="strong-term">Greater Immunity to Tapping:</span> Copper cables emit electromagnetic waves that act like an antenna and can be easily tapped. Fiber creates no such effect and is highly secure.</li>
+                                    <li><span class="strong-term">Physical Benefits:</span> Lightweight and highly resistant to corrosive elements compared to copper.</li>
+                                </ul>
+                            </li>
+                            <li><span class="strong-term">Disadvantages:</span>
+                                <ul>
+                                    <li><span class="strong-term">Cost:</span> The specialized glass cabling, optical transmitters, lasers, and receiving interfaces are expensive.</li>
+                                    <li><span class="strong-term">Installation Complexity:</span> Splicing and connecting fiber lines requires specialized tools and expert training.</li>
+                                    <li><span class="strong-term">Unidirectional Propagation:</span> Light travels in only one direction. To achieve standard bidirectional networking, you must run a pair of two separate fiber strands.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><span class="strong-term">Applications</span>
+                        <ul>
+                            <li>High-speed core backbone infrastructure for global networks.</li>
+                            <li>Long-distance telephone networks and internet systems.</li>
+                            <li>Hybrid Fiber-Coax (HFC) networks operated by modern cable TV companies.</li>
+                            <li>High-performance Gigabit Ethernet environments (e.g., 100Base-FX, 1000Base-X).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details class="mark-high-panel">
+        <summary>
+            <span class="q-badge part-b">Q33</span>
+            <span>Explain the physical construction and operational mechanics of Optical Fiber.</span>
+        </summary>
+        <div class="panel-content">
+            <div class="meta-info">
+                <span><strong>Weightage:</strong> 6 Marks (Part B)</span>
+                <span><strong>Exam Context:</strong> <span class="meta-year">Dec 2022</span>, <span class="meta-year">June 2024</span></span>
+            </div>
+            <div class="ans-content">
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-bottom: 10px;">Structure and Construction of Optical Fiber</p>
+                <p>An optical fiber cable consists of three primary concentric layers designed to guide light pulses over long distances.</p>
+                <ol>
+                    <li><span class="strong-term">Core:</span> The central, dense layer made of ultra-pure glass or plastic. This inner cylinder is the actual pathway that carries the data signals in the form of light pulses (generated by an LED or Laser).</li>
+                    <li><span class="strong-term">Cladding:</span> This layer completely surrounds the core. It is also made of glass or plastic, but it is less dense than the core, giving it a lower refractive index. This density difference is critical for guiding the light along the core boundary using the physics principle of Total Internal Reflection.</li>
+                    <li><span class="strong-term">Protective Buffer Coating:</span> The outermost layer is a plastic coating (also called a jacket) that adds no optical function but provides vital physical strength and flexibility. It shields the delicate glass layers from moisture, abrasion, and crushing damage.</li>
+                </ol>
+
+                <p style="font-size: 1.15em; font-weight: bold; color: var(--primary); margin-top: 25px; margin-bottom: 10px;">Justification: How Construction Reduces Interference</p>
+                <p>The specific, concentric construction of optical fiber provides complete immunity to standard types of network interference that plague copper wiring for the following reasons:</p>
+                <ul>
+                    <li><span class="strong-term">1. Total Electromagnetic Immunity</span><br>
+                    <span class="strong-term">How it works:</span> Traditional copper cables transmit data as electrical signals, which act like small antennas. These antennas are vulnerable to Electromagnetic Interference (EMI) from nearby machinery, fluorescent lights, and power lines, as well as Radio Frequency Interference (RFI). They also suffer from crosstalk (bleeding signals from adjacent copper pairs).<br>
+                    <span class="strong-term">The Justification:</span> Optical fiber transmits data using pulses of photons (light) rather than electrons (electricity). Because photons carry no electrical charge and generate no electromagnetic field, they cannot be affected by external EMI/RFI, nor can they cause crosstalk in other cables.</li>
+                    
+                    <li><span class="strong-term">2. Signal Confinement via Total Internal Reflection</span><br>
+                    <span class="strong-term">How it works:</span> The critical relationship between the dense core and the less dense cladding ensures that any light pulse trying to escape is reflected back into the core.<br>
+                    <span class="strong-term">The Justification:</span> This precise, multi-layer design guarantees that the data signal is strictly confined within the core. Since the signal remains trapped inside the cable structure, it is physically impossible for the signal to leak out and cause interference in neighboring channels.</li>
+                </ul>
+
+                <div class="diagram-container">
+                    <img src="images/image6.png" alt="Concentric Layer Construction and Splicing of Optical Fiber" class="diagram-img">
+                </div>
+            </div>
+        </div>
+    </details>
+
+</div>
+
+</body>
+</html>
